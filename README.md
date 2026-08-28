@@ -1,10 +1,10 @@
 # Flappy Happy
 
-An evolution of a wish I made one drunken morning walking into Melbourne CBD to catch a tram home from a big night out of working and partying;
+An evolution of a wish I once made one drunken morning whilst walking across a bridge near Melbourne CBD, to catch a tram home from a big night out of working and partying on Chapel street;
 
 "I wish I could someday walk up to a blackboard and write the theorem for the flight behaviour of a flock of birds".
 
-A couple of years later I decided to move to Western Australia to AI. That desire to understand, map out and simulate the flight of birds never really left me. Fast forward another 4 years, and I am up to version 19 of what has become "Flappy Happy".
+A couple of years later I decided to move to Western Australia to study a bachelor of advanced computer science majoring in AI. That desire to understand, map out and simulate the flight of birds never really left me. Fast forward another 4 years, and I am up to version 19 of what has become known as "Flappy Happy".
 
 Initially intended as a way of entangling my love for programming and my love of nature whilst studying a unit called Computational Thinking in Python @ University of Western Australia in 2023, this thing has evolved and become something I never anticipated it to be - a fully fledged customisable simulator that allows user control of all parameters to 'feel good' and to study the various behaviours of flock mentality of both bots and living creatures alike; their flight behaviours given a certain set of constraints.
 
