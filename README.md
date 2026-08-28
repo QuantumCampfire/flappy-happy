@@ -1,6 +1,37 @@
 # Flappy Happy
 
-A layered boid flight simulator: classic Boids &rarr; golden-ratio styling &rarr; logistic-map personality &rarr; V formation flight. Built from the `flappy_happy_v19` prototype, restructured into a Flask app so the physics, styling, markup, and tests each live in their own file and future changes to one don't risk breaking the others.
+An evolution of a wish I made one drunken morning walking into Melbourne CBD to catch a tram home from a big night out of working and partying;
+
+"I wish I could someday walk up to a blackboard and write the theorem for the flight behaviour of a flock of birds".
+
+A couple of years later I decided to move to Western Australia to AI. That desire to understand, map out and simulate the flight of birds never really left me. Fast forward another 4 years, and I am up to version 19 of what has become "Flappy Happy".
+
+Initially intended as a way of entangling my love for programming and my love of nature whilst studying a unit called Computational Thinking in Python @ University of Western Australia in 2023, this thing has evolved and become something I never anticipated it to be - a fully fledged customisable simulator that allows user control of all parameters to 'feel good' and to study the various behaviours of flock mentality of both bots and living creatures alike; their flight behaviours given a certain set of constraints.
+
+This 'grew wings' so to speak and transformed into a therapeutic tool designed to bring peace of mind and calm to those with things like ADHD (I'm not sure about you, but I have it, and using this app brings me much inner peace). I found that, the longer I used the program, the more realistic I was able to dial in the parameters. I was suprised how many minutes 'flew by' (again, pun not intended) whilst playing the game, but not as surprised as I was to learn the next discovery.
+
+The game can also be used as a tool to give the user some type of existential epiphany. To those who enjoy exploring the concept of the Simulation Hypothesis, it can be quite delightful and sometimes profound, to see the result of ones own work, closely resemble that of nature, to the degree that it is actually indistinguishable. 
+
+It's worth noting at this point that I owe full credit to the original mind behind 'Boids Algorithm', Craig Reynolds. You'll learn more about him through playing the game and checking the 'equations' tab for a full brief of the origin story. 
+
+One of my own personal favourite things about the game so far, is the feeling it generates in the user after some time of experimenting with the settings and stumbling upon a combination of variables that feels so life like, and so real, that it actually makes you question reality itself. "If I can make something so realistic with something so simple as a few sliders... mere numbers... then what implications does that have on my own perceptions of reality? Given this, what really IS social dynamics, what ARE animal behaviours? Given this, what are HUMAN behaviours, and what IS, REALITY?" ... these are the sorts of thought paths I've had many times whilst playing this game, and I intend for you to have those experiences too. 
+
+I plan to develop games, tools, and pieces of software/applications over the course of my life that aren't merely games, but give the user a unique and intended experience. However, I want to design them in a way that allows instances of peculiar and fascinating, and with a bit of hope, hard work, and luck (jks I make my own luck), extremely rare types of experiences to happen within the realm of the constraints that each project offers. 
+
+I believe, with the right combination of limits, great creativity and spontaneity can be achieved for each and every user. For more inspiration on this concept (for your own projects) you can research the TE-OP1 portable synthesiser made by Teenage Engineering as a case study into how limiting the capabilities of something, in a certain kind of way, can result in that device ending up in a museum and having a cult following online.
+
+This game/tool continues to evolve each month, sometimes each day. I'm excited to see where this project ends up in another couple years. Who knows, it may even look entirely different than it does now.
+
+I hope you like it.  
+
+Happy Flapping, 
+
+
+
+
+Sandy Bilton-Guise
+
+
 
 ## Structure
 
