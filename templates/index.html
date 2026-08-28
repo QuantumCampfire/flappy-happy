@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Flappy Happy</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+  <div class="shell">
+    <section class="panel side-panel controls-panel card" id="controlsPanel" data-auto-hide data-side="left" aria-label="Flight parameter controls">
+      <div class="panel-header card-header p-3">
+        <div class="d-flex justify-content-between align-items-start gap-3">
+          <div>
+            <div class="badge-title mb-2">🎛 Flight lab</div>
+            <div class="fw-bold fs-6">Live behaviour controls</div>
+            <div class="subtitle mt-1">Each control includes a visual effect cue. Hover this panel to keep it open.</div>
+          </div>
+          <div class="panel-side-mark" aria-hidden="true">SLIDERS</div>
+        </div>
+      </div>
+      <div class="card-body p-3">
+        <div class="controls-scroll d-grid gap-2" id="controls"></div>
+      </div>
+    </section>
+
+    <section class="panel side-panel options-panel card" id="optionsPanel" data-auto-hide data-side="right" aria-label="Game options and level controls">
+      <div class="panel-header card-header p-3">
+        <div class="d-flex justify-content-between align-items-start gap-3">
+          <div>
+            <div class="badge-title mb-2">🐦 Flappy Happy</div>
+            <div class="fw-bold fs-6">v19 usability panels</div>
+            <div class="subtitle mt-1">Classic → golden ratio → logistic map → V formation</div>
+          </div>
+          <button class="btn btn-cloud btn-sm" id="darkModeBtn" type="button">Dark mode: off</button>
+        </div>
+      </div>
+      <div class="card-body options-scroll p-3">
+        <div class="status-card">
+          <div class="section-title">Level select</div>
+          <div class="section-sub">Choose a layer. The controls on the left update to match.</div>
+          <div class="level-grid" id="levelButtons"></div>
+        </div>
+
+        <div class="status-card" id="statusCard"></div>
+
+        <div class="quick-grid">
+          <button class="btn btn-bird" id="toggleTrails" type="button">Trails: off</button>
+          <button class="btn btn-bird" id="toggleWind" type="button">Wind: attract</button>
+          <button class="btn btn-bird" id="toggleGolden" type="button">Golden ratio mode: off</button>
+          <button class="btn btn-cloud" id="toggleLogistic" type="button">Logistic personality: off</button>
+          <button class="btn btn-cloud" id="cycleSky" type="button">Sky: day clouds</button>
+          <button class="btn btn-sun" id="presetGlide" type="button">Slow glide</button>
+          <button class="btn btn-cloud" id="presetNatural" type="button">Natural preset</button>
+          <button class="btn btn-cloud" id="openStart" type="button">Title screen</button>
+          <button class="btn btn-cloud" id="toggleSavePanel" type="button">Snapshots</button>
+          <button class="btn btn-cloud" id="openEquations" type="button">Equations</button>
+        </div>
+
+        <div class="legend-box" id="legendBox"></div>
+
+        <div class="save-card hidden" id="savePanel">
+          <div class="section-title">Snapshot saves</div>
+          <div class="section-sub">Save, load, or export the current parameter mix.</div>
+          <div class="save-inline mb-3">
+            <input id="saveNameInput" type="text" maxlength="40" placeholder="Name this snapshot" />
+            <button class="btn btn-bird" id="saveSnapshot" type="button">Save current</button>
+            <button class="btn btn-cloud" id="exportSnapshot" type="button">Export JSON</button>
+          </div>
+          <div class="save-list" id="saveList"></div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div class="edge-hotspot edge-hotspot-left" data-reveal="controlsPanel" role="button" tabindex="0" aria-label="Show flight controls"><span>🎛</span></div>
+  <div class="edge-hotspot edge-hotspot-right" data-reveal="optionsPanel" role="button" tabindex="0" aria-label="Show game options"><span>⚙</span></div>
+
+  <div class="canvas-hint">Move to either screen edge to reveal the controls.</div>
+  <canvas id="scene"></canvas>
+  <div class="overlay show" id="startOverlay">
+    <div class="start-card">
+      <div class="start-inner">
+        <div class="start-hero">
+          <div>
+            <div class="badge-title">🐤 layered bird flight lab</div>
+            <h1 class="hero-big">Flappy Happy</h1>
+            <div class="hero-sub">A playful flock sandbox where each level adds one new idea at a time: first classic Boids, then golden-ratio styling, then logistic-map individuality, then V formation flight.</div>
+            <div class="start-grid quick-grid">
+              <button class="btn btn-bird" id="startNewGame">New game</button>
+              <button class="btn btn-cloud" id="startContinue">Continue</button>
+              <button class="btn btn-cloud" id="startExplore">Explore</button>
+              <button class="btn btn-sun" id="startEquations">Equations</button>
+            </div>
+            <div class="subtitle" style="margin-top:14px;">Explore opens saved snapshots for now. The community browser can plug in here later.</div>
+          </div>
+          <div class="hero-birds">
+            <div class="hero-bird" style="left:12%; top:26%;">🐦</div>
+            <div class="hero-bird b2" style="left:52%; top:14%;">🕊️</div>
+            <div class="hero-bird b3" style="left:26%; top:54%;">🐦</div>
+            <div class="hero-bird b4" style="left:68%; top:58%;">🕊️</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="overlay" id="equationsOverlay">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <div class="badge-title">📘 Equations & origin story</div>
+          <div style="font-weight:900; font-size:1rem; margin-top:10px;">Boids, the golden ratio, the logistic map, and V formation flight</div>
+          <div class="subtitle" style="margin-top:6px;">A richer built-in guide for the math, the creator, and the layered design of this game build.</div>
+        </div>
+        <button class="btn btn-cloud close-btn" id="closeEquations">Close</button>
+      </div>
+      <div class="modal-scroll">
+        <div class="story-card">
+          <div class="equation-title">Who created Boids, and did Reynolds name it?</div>
+          <div class="subtitle">Yes. The term comes from Craig Reynolds himself.</div>
+          <div style="margin-top:8px; line-height:1.55; color:var(--ink);">
+            Craig W. Reynolds created the model in 1986 and published the famous SIGGRAPH paper in 1987. In that paper he explicitly says the simulated bird-like “bird-oid” objects are referred to generically as “boids”, even when they stand in for other creatures such as schooling fish. So the name is Reynolds’ own phrasing, not a later nickname.
+          </div>
+          <div class="pill-row" style="margin-top:10px;">
+            <div class="info-pill">creator: Craig W. Reynolds</div>
+            <div class="info-pill">model created: 1986</div>
+            <div class="info-pill">paper published: SIGGRAPH 1987</div>
+            <div class="info-pill">name origin: “bird-oid” → boid</div>
+          </div>
+        </div>
+
+        <div class="story-card">
+          <div class="equation-title">A little about Craig Reynolds</div>
+          <div style="line-height:1.55; color:var(--ink);">
+            Reynolds studied computer science at MIT, later built a career around procedural animation, autonomous characters, flocking, steering behaviours, crowds, and game technology, and spent many years in research and production work. His public résumé lists MIT degrees, film/game animation experience, Sony Computer Entertainment research, later work on simulation for autonomous vehicles, and an Academy Scientific and Technical Award for pioneering work in 3D computer animation. His current site says he retired in 2020 and continues as an unaffiliated researcher.
+          </div>
+        </div>
+
+        <div class="story-card">
+          <div class="equation-title">Where Boids showed up in animation and film</div>
+          <div style="line-height:1.55; color:var(--ink);">
+            Reynolds’ own Boids page says the first animation built directly around the model was <em>Stanley and Stella in: Breaking the Ice</em> (1987). He also says the first feature-film use was Tim Burton’s <em>Batman Returns</em> (1992), where modified Boids software helped drive bat swarms and penguin flock motion. The same page also points to Disney’s <em>The Lion King</em> (1994) for the wildebeest stampede as part of the broader flocking / group-motion lineage. Reynolds’ history page also mentions other procedural group-motion examples around <em>Menagerie</em> and <em>Star Trek: Voyager</em>’s <em>Elogium</em> in the wider behavioral-animation family.
+          </div>
+        </div>
+
+        <div class="equation-grid">
+          <div class="equation-card">
+            <div class="equation-title">Core Boids rule: separation</div>
+            <div class="equation-line">F_{separation} = \sum rac{p_i - p_j}{\lVert p_i - p_j 
+Vert^2}</div>
+            <div class="subtitle">Push away from nearby neighbours so birds do not overlap.</div>
+          </div>
+          <div class="equation-card">
+            <div class="equation-title">Core Boids rule: alignment</div>
+            <div class="equation-line">F_{alignment} = \overline{v}_{local} - v_i</div>
+            <div class="subtitle">Turn toward the local average heading.</div>
+          </div>
+          <div class="equation-card">
+            <div class="equation-title">Core Boids rule: cohesion</div>
+            <div class="equation-line">F_{cohesion} = \hat{c} \; \min(\max(0, d - d_{comfort}), d_{cap}) \; w_c</div>
+            <div class="subtitle">This build now uses a softened cohesion pull rather than a raw centroid yank, which helps stop the tiny-circle bug you noticed.</div>
+          </div>
+          <div class="equation-card">
+            <div class="equation-title">Steering blend used by this game</div>
+            <div class="equation-line">a_i = w_s F_s + w_a F_a + w_c F_c + F_{edge} + F_{wind} + F_{golden} + F_{logistic} + F_{formation}</div>
+            <div class="subtitle">Classic flocking plus optional layered add-ons.</div>
+          </div>
+        </div>
+
+        <div class="equation-grid">
+          <div class="equation-card">
+            <div class="equation-title">Golden ratio</div>
+            <div class="equation-line">arphi = rac{1 + \sqrt{5}}{2} pprox 1.6180339887</div>
+            <div class="equation-line">rac{1}{arphi} = arphi - 1 pprox 0.6180339887</div>
+            <div class="equation-line">arphi^2 = arphi + 1</div>
+            <div class="subtitle">In this game φ is not treated as a hard law of bird motion. It is used as a stylistic shaping idea for turn feel and speed shimmer.</div>
+          </div>
+          <div class="equation-card">
+            <div class="equation-title">How golden-ratio mode is used here</div>
+            <div class="equation-line">goldenWave = \sin(arphi t + s) + 0.65\cos((1 + 1/arphi)t + s\sqrt{5})</div>
+            <div class="equation-line">F_{golden} \propto goldenWave \cdot goldenTurnBias</div>
+            <div class="subtitle">This gives level 2 a φ-flavoured motion layer without yet turning each bird into its own full personality profile.</div>
+          </div>
+        </div>
+
+        <div class="equation-grid">
+          <div class="equation-card">
+            <div class="equation-title">Logistic map</div>
+            <div class="equation-line">x_{n+1} = r x_n (1 - x_n)</div>
+            <div class="equation-line">0 \le x_n \le 1, \; 0 \le r \le 4</div>
+            <div class="subtitle">Robert May’s 1976 review popularized this map as a vivid example of how very simple nonlinear equations can generate surprisingly rich and even chaotic behaviour.</div>
+          </div>
+          <div class="equation-card">
+            <div class="equation-title">How logistic-map personality works here</div>
+            <div class="equation-line">x_{bird} = f^{(k)}(x_0, r)</div>
+            <div class="equation-line">personalityOffset = (x_{bird} - 0.5) 	imes 2 	imes strength</div>
+            <div class="equation-line">trait = baseTrait 	imes (1 + personalityOffset 	imes span)</div>
+            <div class="subtitle">Each bird gets its own seed, which is pushed through the logistic map to create a signed individuality offset. That offset then slightly perturbs awareness, spacing, steering, speed, wing feel, and formation preference.</div>
+          </div>
+        </div>
+
+        <div class="equation-grid">
+          <div class="equation-card">
+            <div class="equation-title">V formation layer</div>
+            <div class="equation-line">slotTarget = leaderPos - \hat{v}_{leader}\cos(	heta) d + \hat{n}_{leader}\sin(	heta) d</div>
+            <div class="equation-line">F_{slot} \propto (slotTarget - p_i)</div>
+            <div class="subtitle">Level 4 assigns left/right slots behind a leader and pulls birds toward those aerodynamic positions.</div>
+          </div>
+          <div class="equation-card">
+            <div class="equation-title">Wake avoidance</div>
+            <div class="equation-line">F_{wake} \propto side 	imes wakeAvoidanceStrength</div>
+            <div class="subtitle">Birds are nudged away from the dead wake directly behind the leader, encouraging those diagonal V offsets instead of a straight line.</div>
+          </div>
+        </div>
+
+        <div class="story-card">
+          <div class="equation-title">How the four levels now fit together</div>
+          <div style="line-height:1.55; color:var(--ink);">
+            <strong>Level 1</strong> is pure Boids. <strong>Level 2</strong> adds golden-ratio styling only. <strong>Level 3</strong> adds logistic-map personality, which is where each bird starts to feel more unique. <strong>Level 4</strong> adds the V-formation decision layer on top. That means the ideas stack cleanly instead of all being mixed together too early.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script src="{{ url_for('static', filename='js/game.js') }}"></script>
+</body>
+</html>
